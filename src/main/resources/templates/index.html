@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>首页</title>
+    <style>
+        body{font-family:sans-serif;background:#f5f5f5;margin:0}
+        .header{background:#ff6b00;color:#fff;padding:16px 24px;display:flex;justify-content:space-between;align-items:center}
+        .container{max-width:800px;margin:24px auto;background:#fff;padding:24px;border-radius:8px}
+        button{padding:8px 16px;background:#fff;color:#ff6b00;border:1px solid #ff6b00;border-radius:4px;cursor:pointer}
+        .info{margin-top:16px;color:#333;font-size:14px;line-height:1.8}
+    </style>
+</head>
+<body>
+<div class="header">
+    <span>外卖系统 · 首页</span>
+    <button onclick="logout()">退出</button>
+</div>
+<div class="container">
+    <h2 id="welcome">欢迎</h2>
+    <div class="info" id="info">加载中...</div>
+</div>
+<script>
+    const token = localStorage.getItem('token');
+    if (!token) location.href = '/login';
+    document.getElementById('welcome').textContent = '欢迎，' + (localStorage.getItem('username') || '');
+    fetch('/api/user/info', {
+        headers: {'Authorization': 'Bearer ' + token}
+    }).then(r => r.json()).then(res => {
+        if (res.code === 1) {
+            document.getElementById('info').innerHTML =
+                '用户 id：' + res.data.id + '<br>用户名：' + res.data.username +
+                '<br>手机号：' + (res.data.phone || '未填') +
+                '<br>注册时间：' + res.data.createTime;
+        } else {
+            document.getElementById('info').textContent = res.msg;
+            if (res.msg.includes('登录')) setTimeout(() => location.href = '/login', 1500);
+        }
+    }).catch(() => {
+        document.getElementById('info').textContent = '请求失败';
+    });
+    function logout() {
+        localStorage.removeItem('token');
+        localStorage.removeItem('username');
+        location.href = '/login';
+    }
+</script>
+</body>
+</html>
