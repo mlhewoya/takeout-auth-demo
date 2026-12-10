@@ -1,0 +1,13 @@
+POST http://localhost:8080/api/sendCode?phone=13800138000
+### 1. 员工端登录（获取 Token）
+POST http://localhost:8080/api/admin/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "123456"
+}
+
+### 2. 根据 ID 查询当前员工信息（带 Token）
+GET http://localhost:8080/api/admin/info
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJhZG1pbiIsImlhdCI6MTc5Njg4NjEyNiwiZXhwIjoxNzk3NDkwOTI2fQ.kt44glY-_RExhFrrPXiSXeBJhc2cJoZunpXpWJAi9mjbFUil-J8slgAJ6oAfQXaa
